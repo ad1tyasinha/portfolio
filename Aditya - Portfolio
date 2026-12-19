@@ -1,0 +1,830 @@
+@ -0,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BespectacledGeek_ — Aditya Sinha | Product Designer</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       Design Tokens: Light Mode (Default) & Dark Mode (System / Manual)
+       ===================================================================== */
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --surface-hover: #ececec;
+      --text: #111111;
+      --text-muted: #52525b;
+      --text-subtle: #71717a;
+      --border: #e4e4e7;
+      --accent-lime: #eaff00;
+      --accent-lime-text: #111111;
+      --btn-solid-bg: #111111;
+      --btn-solid-text: #ffffff;
+      --btn-solid-hover: #27272a;
+      --footer-bg: #0d0d0d;
+      --footer-text: #f4f4f5;
+      --footer-muted: #a1a1aa;
+      --modal-backdrop: rgba(0, 0, 0, 0.55);
+      --modal-bg: #ffffff;
+      --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Automatic OS dark mode when user has not explicitly forced light mode */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0b0c;
+        --surface: #18181b;
+        --surface-hover: #232327;
+        --text: #f5f5f7;
+        --text-muted: #a1a1aa;
+        --text-subtle: #8b8b95;
+        --border: #27272a;
+        --accent-lime: #eaff00;
+        --accent-lime-text: #111111;
+        --btn-solid-bg: #f5f5f7;
+        --btn-solid-text: #0b0b0c;
+        --btn-solid-hover: #e4e4e7;
+        --footer-bg: #050506;
+        --footer-text: #f5f5f7;
+        --footer-muted: #9898a2;
+        --modal-backdrop: rgba(0, 0, 0, 0.78);
+        --modal-bg: #141416;
+        --shadow-soft: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    /* Explicit manual override via data-theme="dark" */
+    :root[data-theme="dark"] {
+      --bg: #0b0b0c;
+      --surface: #18181b;
+      --surface-hover: #232327;
+      --text: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --text-subtle: #8b8b95;
+      --border: #27272a;
+      --accent-lime: #eaff00;
+      --accent-lime-text: #111111;
+      --btn-solid-bg: #f5f5f7;
+      --btn-solid-text: #0b0b0c;
+      --btn-solid-hover: #e4e4e7;
+      --footer-bg: #050506;
+      --footer-text: #f5f5f7;
+      --footer-muted: #9898a2;
+      --modal-backdrop: rgba(0, 0, 0, 0.78);
+      --modal-bg: #141416;
+      --shadow-soft: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Base Typography & Theme Transitions */
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-custom {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .theme-border {
+      border-color: var(--border);
+    }
+
+    .theme-surface {
+      background-color: var(--surface);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-subtle {
+      color: var(--text-subtle);
+    }
+
+    /* Highlighted Neon Lime Bio Strips */
+    .lime-highlight {
+      background-color: var(--accent-lime);
+      color: var(--accent-lime-text);
+      padding: 0.22rem 0.48rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      line-height: 1.85;
+      display: inline;
+      font-weight: 500;
+    }
+
+    /* Overlapping Desktop Offset matching the attached design */
+    @media (min-width: 1024px) {
+      .portrait-layer {
+        position: relative;
+        z-index: 0;
+      }
+
+      .bio-overlap {
+        position: relative;
+        z-index: 30;
+        margin-left: -140px;
+        margin-top: 1.5rem;
+        width: calc(100% + 140px);
+      }
+
+      .social-overlap {
+        position: relative;
+        z-index: 30;
+      }
+    }
+    @media (max-width: 1023px) {
+      .bio-overlap {
+        margin-left: 0;
+      }
+    }
+
+    /* Underline Link Style */
+    .subtle-underline {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: var(--text-subtle);
+      transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .subtle-underline:hover {
+      text-decoration-color: var(--accent-lime);
+      opacity: 0.9;
+    }
+
+    /* Solid Contrasting CTA Pill */
+    .btn-solid {
+      background-color: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-solid:hover {
+      background-color: var(--btn-solid-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Outlined Pill Button */
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background-color: transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface);
+      transform: translateY(-1px);
+    }
+
+    /* Hide scrollbar cleanly on horizontal project strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Work Card hover micro-interaction */
+    .work-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+    .work-card img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Modal Backdrop & Panel */
+    .modal-overlay {
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-panel {
+      background-color: var(--modal-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Toast Notification */
+    #toast {
+      background-color: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Waving Hand Micro-Animation */
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(14deg); }
+      40% { transform: rotate(-8deg); }
+      60% { transform: rotate(14deg); }
+      80% { transform: rotate(-4deg); }
+    }
+    .wave-emoji {
+      display: inline-block;
+      transform-origin: 70% 70%;
+    }
+    .wave-emoji:hover {
+      animation: wave 0.9s ease-in-out;
+    }
+
+    /* Blinking cursor for BespectacledGeek_ underscore */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.15s step-end infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="w-full px-5 sm:px-8 lg:px-12 pt-5 pb-4">
+    <nav class="max-w-[1400px] mx-auto flex items-center justify-between gap-4">
+      <!-- Left: Eyeglasses SVG Logo + Brand -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <svg
+          width="30"
+          height="20"
+          viewBox="0 0 36 22"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="transition-transform duration-200 group-hover:scale-105"
+          aria-hidden="true"
+        >
+          <path d="M2 8.5C2 8.5 5 7 9.5 7C14 7 15.5 8.5 15.5 11.5C15.5 14.8 13.5 16.5 9.2 16.5C5.2 16.5 3 14.5 3 11.5L2 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M34 8.5C34 8.5 31 7 26.5 7C22 7 20.5 8.5 20.5 11.5C20.5 14.8 22.5 16.5 26.8 16.5C30.8 16.5 33 14.5 33 11.5L34 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15.5 10.5C16.3 9.3 17.2 8.8 18 8.8C18.8 8.8 19.7 9.3 20.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="text-[15px] sm:text-base font-bold tracking-tight">
+            BespectacledGeek<span class="cursor-blink font-mono-custom">_</span>
+          </div>
+          <div class="text-[11px] sm:text-xs theme-subtle font-medium">
+            Aditya Sinha
+          </div>
+        </div>
+      </a>
+
+      <!-- Center: Minimalist Nav Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-8 text-[14px] font-medium">
+        <a href="#work" class="hover:opacity-65 transition-opacity">Work</a>
+        <button type="button" onclick="openAboutModal()" class="hover:opacity-65 transition-opacity">About</button>
+        <button type="button" onclick="openContactModal()" class="hover:opacity-65 transition-opacity">Contact</button>
+      </div>
+
+      <!-- Right: Theme Toggle + Resume + Let's Chat -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Theme Mode Cycle Button (System -> Light -> Dark) -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="cycleTheme()"
+          class="btn-outline inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-full text-xs font-medium cursor-pointer"
+          title="Theme: System (Click to switch)"
+          aria-label="Toggle color theme"
+        >
+          <span id="themeIcon" class="flex items-center justify-center"></span>
+          <span id="themeLabel" class="hidden sm:inline capitalize">System</span>
+        </button>
+
+        <!-- Download Résumé Pill -->
+        <button
+          type="button"
+          onclick="downloadResume()"
+          class="btn-outline hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-full text-[13px] font-medium cursor-pointer"
+        >
+          <span>Download résumé</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+        </button>
+
+        <!-- Solid "Let's chat ↗" Pill -->
+        <button
+          type="button"
+          onclick="openContactModal()"
+          class="btn-solid inline-flex items-center gap-1.5 h-10 px-4 sm:px-5 rounded-full text-[13px] font-semibold cursor-pointer"
+        >
+          <span>Let's chat</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT (Single-Fold Hero + Work Strip)
+       ===================================================================== -->
+  <main id="top" class="flex-1 w-full px-5 sm:px-8 lg:px-12 flex flex-col justify-center gap-8 lg:gap-10 py-3 lg:py-4">
+    <!-- 2. HERO SECTION (Left-Right Split) -->
+    <section class="max-w-[1400px] w-full mx-auto px-6 lg:px-10 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <!-- Left: Large Rounded Portrait Container -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-start relative z-0">
+        <div class="portrait-layer relative z-0 w-full max-w-[460px] aspect-[4/5] rounded-3xl overflow-hidden theme-surface border theme-border shadow-sm">
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85"
+            alt="Aditya Sinha — Product Designer portrait"
+            class="w-full h-full object-cover object-top"
+            onerror="this.onerror=null; this.src='https://placehold.co/460x575/27272a/eaff00?text=Aditya+Sinha';"
+          />
+          <!-- Subtle bottom gradient for polish -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- Right: Greeting, Headline, Subtext, Highlighted Bio, Socials -->
+      <div class="lg:col-span-7 relative z-20 flex flex-col justify-between lg:pl-2">
+        <!-- Greeting -->
+        <p class="flex flex-wrap items-baseline gap-2.5 mb-3">
+          <span class="text-xl sm:text-2xl font-bold tracking-tight">
+            Namaste! <span class="wave-emoji" role="img" aria-label="waving hand">👋</span>
+          </span>
+          <span class="font-mono-custom text-xs sm:text-[13px] theme-muted">
+            This is how we say ‘hello’ in India.
+          </span>
+        </p>
+
+        <!-- Primary Headline -->
+        <h1 class="text-[28px] sm:text-[36px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.18] mb-3 max-w-[680px]">
+          I am Aditya Sinha, a product designer at
+          <a href="https://www.availity.com/" target="_blank" rel="noopener noreferrer" class="subtle-underline">Availity</a>.
+          I craft digital products that are friendly and intuitive.
+        </h1>
+
+        <!-- Previous Experience Sub-text -->
+        <p class="text-[15px] sm:text-base theme-muted mb-5">
+          Previously worked at
+          <a href="https://www.condenast.com/" target="_blank" rel="noopener noreferrer" class="subtle-underline">Conde Nast</a>,
+          <a href="https://www.oracle.com/in/" target="_blank" rel="noopener noreferrer" class="subtle-underline">Oracle</a>
+          and
+          <a href="https://www.rekhta.org/" target="_blank" rel="noopener noreferrer" class="subtle-underline">Jashn-e-Rekhta</a>
+        </p>
+
+        <!-- Electric Neon Yellow-Lime Highlighted Bio Strip (z-index: 30, overlaps bottom-right of portrait on desktop) -->
+        <div class="bio-overlap space-y-2.5 mb-5 max-w-[740px]">
+          <p class="font-mono-custom text-[13.5px] sm:text-[15px]">
+            <mark class="lime-highlight">
+              I design intuitive tools and healthcare workflows to streamline processes for teams at Availity.
+            </mark>
+          </p>
+          <p class="font-mono-custom text-[13.5px] sm:text-[15px]">
+            <mark class="lime-highlight">
+              I try what I am learning by sharing thoughts, producing videos, recording moments &amp; doing code_
+            </mark>
+          </p>
+        </div>
+
+        <!-- Social Icon Row -->
+        <div class="social-overlap flex items-center gap-4 pt-1">
+          <!-- X / Twitter -->
+          <a href="https://x.com/ad1tyasinha" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="p-1.5 -ml-1.5 rounded-lg hover:opacity-60 transition-opacity">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/ad1tyasinha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-1.5 rounded-lg hover:opacity-60 transition-opacity">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <!-- GitHub -->
+          <a href="https://github.com/ad1tyasinha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-1.5 rounded-lg hover:opacity-60 transition-opacity">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.1c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO STRIP ("EXPLORE MY WORK") -->
+    <section id="work" class="max-w-[1400px] w-full mx-auto">
+      <!-- Label with hairline underline -->
+      <div class="mb-4">
+        <span class="inline-block text-[11px] font-bold tracking-[0.14em] uppercase pb-1 border-b-2 border-current">
+          Explore My Work
+        </span>
+      </div>
+
+      <!-- Horizontal scrollable / responsive 5-card grid -->
+      <div id="projectsGrid" class="flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+        <!-- Cards injected cleanly by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       4. COMPACT DARK FOOTER BAR
+       ===================================================================== -->
+  <footer
+    class="w-full px-5 sm:px-8 lg:px-12 py-4 mt-2"
+    style="background-color: var(--footer-bg); color: var(--footer-text);"
+  >
+    <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
+      <!-- Left: CTA & Contact Details -->
+      <div class="space-y-1">
+        <div class="text-[14px] font-semibold tracking-tight">
+          Let's build something together
+        </div>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px]" style="color: var(--footer-muted);">
+          <button type="button" onclick="copyText('hello@bespectacledgeek.com', 'Email copied to clipboard!')" class="hover:text-white transition-colors cursor-pointer">
+            Email: hello@bespectacledgeek.com
+          </button>
+          <span aria-hidden="true">•</span>
+          <span>Location: Bengaluru, India</span>
+          <span aria-hidden="true">•</span>
+          <span>Available for freelance &amp; full-time roles</span>
+        </div>
+      </div>
+
+      <!-- Right: Copyright & Social Icons -->
+      <div class="flex flex-col md:items-end gap-1.5 text-[11.5px]" style="color: var(--footer-muted);">
+        <div>© 2026 Aditya Sinha — BespectacledGeek_ • All rights reserved.</div>
+        <div class="flex items-center gap-3.5">
+          <a href="https://x.com/ad1tyasinha" target="_blank" rel="noopener noreferrer" aria-label="X" class="hover:text-white transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/ad1tyasinha/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-white transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://github.com/ad1tyasinha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.1c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: Project Case Study Detail
+       ===================================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-panel w-full max-w-2xl rounded-2xl overflow-hidden">
+      <div class="relative aspect-[16/9] w-full theme-surface overflow-hidden">
+        <img id="projectModalImg" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeModal('projectModal')" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/65 text-white flex items-center justify-center hover:bg-black transition-colors cursor-pointer" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="projectModalTitle" class="text-xl font-bold tracking-tight"></h2>
+            <p id="projectModalMeta" class="text-xs font-medium theme-subtle mt-0.5"></p>
+          </div>
+          <span id="projectModalYear" class="font-mono-custom text-[11px] px-2.5 py-1 rounded-full border theme-border theme-muted"></span>
+        </div>
+        <p id="projectModalDesc" class="text-sm leading-relaxed theme-muted"></p>
+        <div id="projectModalImpact" class="p-3.5 rounded-xl theme-surface border theme-border text-xs font-mono-custom"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('projectModal')" class="btn-outline h-9 px-4 rounded-full text-xs font-medium cursor-pointer">Close</button>
+          <button type="button" onclick="closeModal('projectModal'); openContactModal();" class="btn-solid h-9 px-5 rounded-full text-xs font-semibold cursor-pointer">Discuss this project ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: About Me
+       ===================================================================== -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-panel w-full max-w-lg rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="aboutModalTitle" class="text-lg font-bold tracking-tight">About Aditya Sinha</h2>
+        <button type="button" onclick="closeModal('aboutModal')" class="w-8 h-8 rounded-full hover:bg-zinc-500/15 flex items-center justify-center cursor-pointer" aria-label="Close modal">✕</button>
+      </div>
+      <p class="text-sm leading-relaxed theme-muted">
+        I am a Bengaluru-based Product Designer crafting intuitive healthcare workflows, internal tooling, and design systems at <strong>Availity</strong>. Previously, I helped design enterprise cloud experiences at <strong>Oracle</strong> and cultural discovery interfaces at <strong>Rekhta</strong>.
+      </p>
+      <p class="text-sm leading-relaxed theme-muted">
+        Outside of Figma, I enjoy producing short videos, capturing everyday moments, experimenting with front-end code, and writing about thoughtful product craft.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 font-mono-custom text-[11px]">
+        <span class="px-2.5 py-1 rounded-full theme-surface border theme-border">Product Design</span>
+        <span class="px-2.5 py-1 rounded-full theme-surface border theme-border">Design Systems</span>
+        <span class="px-2.5 py-1 rounded-full theme-surface border theme-border">Editorial Tooling</span>
+        <span class="px-2.5 py-1 rounded-full theme-surface border theme-border">Prototyping &amp; Code</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: Contact / "Let's chat"
+       ===================================================================== -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-panel w-full max-w-md rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="contactModalTitle" class="text-lg font-bold tracking-tight">Let's chat 👋</h2>
+          <p class="text-xs theme-subtle">Available for freelance &amp; full-time opportunities.</p>
+        </div>
+        <button type="button" onclick="closeModal('contactModal')" class="w-8 h-8 rounded-full hover:bg-zinc-500/15 flex items-center justify-center cursor-pointer" aria-label="Close modal">✕</button>
+      </div>
+      <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-3">
+        <div>
+          <label for="senderName" class="block text-xs font-medium mb-1">Your name</label>
+          <input id="senderName" type="text" required placeholder="Jane Doe" class="w-full h-10 px-3 rounded-xl text-sm theme-surface border theme-border focus:outline-none focus:ring-2 focus:ring-current/20" />
+        </div>
+        <div>
+          <label for="senderEmail" class="block text-xs font-medium mb-1">Email address</label>
+          <input id="senderEmail" type="email" required placeholder="jane@company.com" class="w-full h-10 px-3 rounded-xl text-sm theme-surface border theme-border focus:outline-none focus:ring-2 focus:ring-current/20" />
+        </div>
+        <div>
+          <label for="senderMsg" class="block text-xs font-medium mb-1">Message</label>
+          <textarea id="senderMsg" rows="3" required placeholder="Tell me about your project or role..." class="w-full p-3 rounded-xl text-sm theme-surface border theme-border focus:outline-none focus:ring-2 focus:ring-current/20 resize-none"></textarea>
+        </div>
+        <button type="submit" class="btn-solid w-full h-10 rounded-full text-sm font-semibold cursor-pointer">
+          Send message ↗
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[60] px-4 py-2 rounded-full text-xs font-medium shadow-lg">
+    Notification
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: Theme Engine, Portfolio Cards, Modals & Interactions
+       ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. Theme Engine (System Default + Manual Cycle: System -> Light -> Dark)
+    // ---------------------------------------------------------------------
+    const rootEl = document.documentElement;
+    const themeOrder = ["system", "light", "dark"];
+    const mediaQueryDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const themeIcons = {
+      system: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+      light: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+      dark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+    };
+
+    function applyTheme(mode) {
+      rootEl.setAttribute("data-theme-mode", mode);
+      if (mode === "system") {
+        rootEl.removeAttribute("data-theme");
+      } else {
+        rootEl.setAttribute("data-theme", mode);
+      }
+      localStorage.setItem("bg_theme_mode", mode);
+
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+      const btnEl = document.getElementById("themeToggleBtn");
+      if (iconEl) iconEl.innerHTML = themeIcons[mode];
+      if (labelEl) labelEl.textContent = mode;
+      if (btnEl) {
+        const active = mode === "system" ? (mediaQueryDark.matches ? "Dark" : "Light") : mode;
+        btnEl.title = `Theme: ${mode} (${active}). Click to switch.`;
+      }
+    }
+
+    function cycleTheme() {
+      const current = localStorage.getItem("bg_theme_mode") || "system";
+      const next = themeOrder[(themeOrder.indexOf(current) + 1) % themeOrder.length];
+      applyTheme(next);
+      showToast(`Theme set to ${next.charAt(0).toUpperCase() + next.slice(1)}`);
+    }
+
+    // Listen to real-time OS preference changes when in System mode
+    if (mediaQueryDark.addEventListener) {
+      mediaQueryDark.addEventListener("change", () => {
+        if ((localStorage.getItem("bg_theme_mode") || "system") === "system") {
+          applyTheme("system");
+        }
+      });
+    }
+
+    // Initialize saved or default system theme
+    applyTheme(localStorage.getItem("bg_theme_mode") || "system");
+
+    // ---------------------------------------------------------------------
+    // 2. Portfolio Projects Data & Rendering
+    // ---------------------------------------------------------------------
+    const projects = [
+      {
+        title: "Provider Workflow Suite",
+        company: "Availity",
+        role: "Product Design",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=700&q=80",
+        description: "End-to-end clinical and administrative workflow connecting providers and health plans inside one cohesive, intuitive platform.",
+        impact: "Outcome: 34% faster claim and prior-authorization turnaround across partner networks."
+      },
+      {
+        title: "Unified Design Tokens",
+        company: "Availity",
+        role: "Design Systems",
+        year: "2025",
+        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80",
+        description: "Accessible, multi-theme token architecture and Figma-to-code sync workflow enabling consistent UI across healthcare web applications.",
+        impact: "Outcome: Adopted by 40+ designers and 120+ front-end engineers."
+      },
+      {
+        title: "Cloud Console Workflows",
+        company: "Oracle",
+        role: "UX Design",
+        year: "2023",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80",
+        description: "Simplified provisioning and observability dashboards for enterprise cloud administrators managing distributed infrastructure.",
+        impact: "Outcome: Reduced task completion time by 28% in usability benchmarks."
+      },
+      {
+        title: "Poetry Discovery App",
+        company: "Rekhta",
+        role: "Product Design",
+        year: "2022",
+        image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80",
+        description: "Reimagined reading, audio recitation, and dictionary lookup experiences for millions of Urdu poetry lovers worldwide.",
+        impact: "Outcome: +22% daily reading session length on iOS and Android."
+      },
+      {
+        title: "Claims & Eligibility Portal",
+        company: "Availity",
+        role: "Product Design",
+        year: "2025",
+        image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=80",
+        description: "High-speed eligibility verification and claims status experience built for care teams handling high daily request volumes.",
+        impact: "Outcome: Cut average verification lookup time from 6 min to 90 sec."
+      }
+    ];
+
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      if (!grid) return;
+      grid.innerHTML = projects
+        .map(
+          (p, i) => `
+          <article
+            onclick="openProjectModal(${i})"
+            class="work-card group cursor-pointer shrink-0 w-[260px] sm:w-[280px] lg:w-auto snap-start"
+          >
+            <div class="w-full aspect-[16/10] rounded-xl overflow-hidden theme-surface border theme-border mb-2.5">
+              <img
+                src="${p.image}"
+                alt="${p.title}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://placehold.co/640x400/27272a/eaff00?text=${encodeURIComponent(p.title)}';"
+              />
+            </div>
+            <h3 class="text-[13.5px] font-semibold tracking-tight leading-snug group-hover:underline underline-offset-4">
+              ${p.title}
+            </h3>
+            <p class="text-[11.5px] theme-subtle mt-0.5">
+              ${p.company} • ${p.role}
+            </p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. Modals, Contact & Utility Helpers
+    // ---------------------------------------------------------------------
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openProjectModal(index) {
+      const p = projects[index];
+      if (!p) return;
+      document.getElementById("projectModalImg").src = p.image;
+      document.getElementById("projectModalImg").alt = p.title;
+      document.getElementById("projectModalTitle").textContent = p.title;
+      document.getElementById("projectModalMeta").textContent = `${p.company} • ${p.role}`;
+      document.getElementById("projectModalYear").textContent = p.year;
+      document.getElementById("projectModalDesc").textContent = p.description;
+      document.getElementById("projectModalImpact").textContent = p.impact;
+      openModal("projectModal");
+    }
+
+    function openAboutModal() {
+      openModal("aboutModal");
+    }
+
+    function openContactModal() {
+      openModal("contactModal");
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeModal("contactModal");
+      showToast("Message sent! Aditya will reply soon.");
+    }
+
+    function downloadResume() {
+      showToast("Preparing Aditya_Sinha_Resume_2026.pdf...");
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Could not copy automatically.");
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    // Close modals on backdrop click or Escape key
+    document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeModal(overlay.id);
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["projectModal", "aboutModal", "contactModal"].forEach(closeModal);
+      }
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
